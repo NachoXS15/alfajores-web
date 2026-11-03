@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Clarity from '@/components/Clarity';
 import './landing.css';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
   return (
     <html lang="es-AR">
       <head>
+        <Clarity />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

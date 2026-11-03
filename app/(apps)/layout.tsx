@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Clarity from '@/components/Clarity';
 import './apps.css';
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export default function AppsLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-AR">
       <head>
+        <Clarity />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
