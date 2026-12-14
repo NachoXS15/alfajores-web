@@ -1,0 +1,129 @@
+@import "tailwindcss" source(none);
+
+/* Tailwind solo mira el código de la Dulce app (así no toca las otras páginas del sitio) */
+@source "./";
+@source "../../../app/magia-helados/dulce-app";
+
+/* Modo noche: se activa con data-tema="oscuro" en <html> (lo guarda la app) */
+@custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
+/* ═════════ Diseño: colores, tipografías, radios y movimiento ═════════ */
+@theme {
+  --color-principal: #e8ddd9; /* color principal de la marca */
+  --color-principal-2: #d9c8c2;
+  --color-acento: #8c2f47; /* acento: botones, barras, detalles */
+  --color-acento-hover: #74263b;
+  --color-acento-txt: #8c2f47;
+  --color-acento-suave: #f5ebee;
+  --color-acento-claro: #b2506a;
+  --color-fondo: #faf7f6;
+  --color-superficie: #ffffff;
+  --color-tinta: #3a2a2f;
+  --color-suave: #6e5a5f;
+  --color-linea: #ece2df;
+  --color-exito: #2f7a55;
+  --color-exito-suave: #e6f2ec;
+  --color-alerta: #a8423f;
+  --color-alerta-suave: #f8e7e6;
+
+  --font-titulo: var(--fuente-titulo), Georgia, serif;
+  --font-texto: var(--fuente-texto), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-pill: 50px;
+  --radius-tarjeta: 18px;
+
+  --breakpoint-lg: 60rem; /* 960 px: aparece la barra lateral */
+  --breakpoint-xl: 75rem;
+
+  --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-flotar: flotar 9s ease-in-out infinite;
+  --animate-girar: girar 6s ease-in-out infinite;
+  --animate-aparecer: aparecer 0.35s var(--ease-salida) both;
+
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-18px) scale(1.04); }
+  }
+  @keyframes girar {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  :root {
+    --sombra: 0 12px 32px -20px rgb(90 40 55 / 0.38);
+    color-scheme: light;
+  }
+  [data-tema="oscuro"] {
+    --color-principal: #3a2e32;
+    --color-principal-2: #4b3c41;
+    --color-acento-txt: #eea9bb;
+    --color-acento-suave: #35232a;
+    --color-fondo: #161113;
+    --color-superficie: #211a1d;
+    --color-tinta: #f4eaed;
+    --color-suave: #c6b0b7;
+    --color-linea: #33282c;
+    --color-exito: #7fd0a6;
+    --color-exito-suave: #1e2f27;
+    --color-alerta: #f0948f;
+    --color-alerta-suave: #3a2221;
+    --sombra: 0 12px 32px -20px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-fondo font-texto text-base/[1.55] text-tinta antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-titulo leading-[1.1] text-tinta;
+  }
+  p {
+    margin-bottom: 0.8em;
+  }
+
+  /* Blindaje para celulares: sin demora de doble toque y sin resaltado gris */
+  a, button, label, select, summary, [role="button"] {
+    -webkit-tap-highlight-color: rgb(0 0 0 / 0);
+    touch-action: manipulation;
+  }
+  button, label[for], [role="button"] {
+    cursor: pointer;
+  }
+  button {
+    min-height: 48px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-acento-txt);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Barras que se deslizan sin mostrar la barra de scroll */
+@utility sin-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

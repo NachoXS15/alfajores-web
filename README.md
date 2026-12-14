@@ -1,16 +1,20 @@
-# Alfajores Irresistibles · sitio Next.js
+# Emprende Dulce · sitio Next.js
 
-Página de venta del curso más las dos herramientas bonus, todo en un solo proyecto.
+Todos los productos de Emprende Dulce en un solo proyecto (pensado para `emprende-dulce.com.ar`).
+Cada producto tiene su landing en `/<producto>/` y sus bonos o apps en subrutas.
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Página de venta (incluye los 2 bonus estrella) |
-| `/emprendimiento/` | Mi Emprendimiento Dulce (gestión de costos, precios, pedidos, ventas) |
-| `/catalogo/` | Catálogo Dulce (armado de catálogos con fotos y precios) |
+| `/` | Portada de Emprende Dulce con todos los productos |
+| `/alfajores/` | Landing del curso **Alfajores Irresistibles** |
+| `/alfajores/emprendimiento/` | Bono: Mi Emprendimiento Dulce (costos, precios, pedidos, ventas) |
+| `/alfajores/catalogo/` | Bono: Mi Catálogo Dulce (catálogos con fotos y precios) |
+| `/magia-helados/` | Landing del ebook **La magia de los helados** |
+| `/magia-helados/dulce-app/` | La Dulce app (calculadora, 60 recetas, pedidos, capítulos) y todas sus pantallas |
 
 ## Usarlo en tu máquina
 
-Necesitás [Node.js](https://nodejs.org) 18.18 o superior (se recomienda la versión LTS).
+Necesitás [Node.js](https://nodejs.org) 20.9 o superior (se recomienda la versión LTS).
 
 ```bash
 npm install
@@ -28,43 +32,74 @@ npm run build
 Se crea la carpeta `out/`: es un sitio estático (HTML, CSS, JS e imágenes). No necesita Node ni servidor en el hosting.
 Para probarlo antes de subirlo: `npm start` y abrí la dirección que muestra.
 
-## Desplegarlo en un hosting
+## Desplegarlo
 
-**Hosting tradicional (cPanel, Hostinger, DonWeb, FTP, etc.)**
-Subí el contenido de `out/` (no la carpeta en sí) a `public_html`. Listo.
+**Vercel / Netlify:** conectá el repositorio. Comando de build `npm run build`, carpeta a publicar `out`
+(Vercel detecta Next.js solo). Después, en el panel del hosting, agregá el dominio `emprende-dulce.com.ar`.
 
-**Netlify**
-Conectá el repositorio, o arrastrá la carpeta `out/` a https://app.netlify.com/drop.
-Si lo conectás: comando de build `npm run build`, carpeta a publicar `out`.
-
-**Vercel**
-Importá el repositorio. Detecta Next.js solo, sin configuración extra.
-
-**GitHub Pages**
-Subí el contenido de `out/` a la rama `gh-pages`, o usá una acción de GitHub que ejecute `npm run build` y publique `out/`.
+**Hosting tradicional (cPanel, Hostinger, DonWeb, FTP):** subí el contenido de `out/` (no la carpeta en sí) a `public_html`.
 
 **Si el sitio va en una subcarpeta** (por ejemplo `https://midominio.com/tienda`):
+`BASE_PATH=/tienda npm run build` (en PowerShell: `$env:BASE_PATH="/tienda"; npm run build`).
 
-```bash
-BASE_PATH=/tienda npm run build
+## Cómo está organizado
+
+```
+app/                         Rutas (cada carpeta es una dirección del sitio)
+├── (inicio)/                /                        portada
+├── alfajores/
+│   ├── (landing)/           /alfajores/              landing del curso
+│   └── (bonos)/             /alfajores/emprendimiento/ y /alfajores/catalogo/
+└── magia-helados/
+    ├── (landing)/           /magia-helados/          landing del ebook
+    └── dulce-app/           /magia-helados/dulce-app/…  la app
+productos/                   Código y textos de cada producto
+├── alfajores/               componentes de la landing, landing-data.ts, links.ts
+└── magia-helados/
+    ├── datos.ts             link de pago, precio, WhatsApp y preguntas de la landing
+    ├── landing/             piezas de la landing
+    └── dulce-app/           código de la Dulce app (components, data, hooks, lib, estilos, tipografías)
+public/
+├── alfajores/               media/ (imágenes) y apps/ (las dos herramientas estáticas)
+└── magia-helados/media/     imágenes de la landing del ebook
+lib/
+├── rutas.ts                 todas las rutas del sitio
+├── productos.ts             productos que muestra la portada
+└── site.ts                  marca, dominio, Instagram y Microsoft Clarity
 ```
 
-En Windows (PowerShell): `$env:BASE_PATH="/tienda"; npm run build`.
-Después subí el contenido de `out/` a esa subcarpeta.
+Las carpetas entre paréntesis, como `(landing)`, no aparecen en la dirección: sirven para que cada página tenga su propio diseño.
 
 ## Dónde editar
 
-- `lib/site.ts`: link de pago de Hotmart, WhatsApp e Instagram.
-- `lib/landing-data.ts`: testimonios, avisos de actividad, módulos del programa y texto de los 2 bonus estrella.
-- `app/(landing)/page.tsx`: estructura y textos de la página de venta. Estilos en `app/(landing)/landing.css`.
-- `components/BonusEstrella.tsx`: bloque de los bonus estrella.
-- `public/media/`: imágenes de la página de venta. Podés reemplazarlas conservando el nombre.
-- `public/apps/emprendimiento/` y `public/apps/catalogo/`: las dos herramientas con su código original.
+- **Alfajores:** link de Hotmart y WhatsApp en `productos/alfajores/links.ts`; testimonios, módulos y bonus en
+  `productos/alfajores/landing-data.ts`; estructura y estilos en `app/alfajores/(landing)/`.
+- **La magia de los helados:** link de pago, precio, WhatsApp y preguntas frecuentes en `productos/magia-helados/datos.ts`.
+  Mientras no haya link de pago, el botón de compra abre WhatsApp. Las recetas y capítulos que muestra la landing
+  salen de los mismos datos de la app (`productos/magia-helados/dulce-app/data/`).
+- **Dulce app:** ver la sección "Cambios habituales" más abajo.
+- **Portada:** la lista de productos está en `lib/productos.ts`.
 
-Los textos que son de ejemplo (alumnos, testimonios, precios tachados) están marcados con comentarios: cambialos por datos reales antes de publicar.
+## Sumar un producto nuevo
+
+1. Creá `app/<producto>/(landing)/` con `layout.tsx`, `page.tsx` y su CSS.
+2. Si tiene bonos o apps, cada una va en `app/<producto>/<bono>/`.
+3. Agregá las rutas en `lib/rutas.ts` y el producto en `lib/productos.ts` para que aparezca en la portada.
+
+## Dulce app: cambios habituales
+
+- La app usa **Tailwind CSS v4** (solo dentro de la app; las demás páginas tienen su propio CSS) y los íconos de **Lucide**.
+- Dentro del código de la app las rutas se escriben cortas (`"/recetas/5"`, `"/calculadora"`).
+  `productos/magia-helados/dulce-app/lib/enlaces.tsx` les agrega `/magia-helados/dulce-app` solo.
+  Para enlaces internos usá `Link`, `useRouter` y `usePathname` de ese archivo, no los de `next/link` o `next/navigation`.
+- **Colores:** bloque `@theme` de `productos/magia-helados/dulce-app/globals.css`. El modo noche está en el mismo archivo.
+- **Botones, chips, tarjetas y campos:** `productos/magia-helados/dulce-app/components/ui/estilos.ts`.
+- **Textos de los capítulos:** `data/capitulos.ts`. **Recetas:** `data/recetas.json`. **Precios de ejemplo, medidas y alérgenos:** `data/constantes.ts`.
+- Las tipografías (Cormorant Garamond y Jost) están en `productos/magia-helados/dulce-app/fuentes/`: el sitio compila sin depender de Google Fonts.
 
 ## Notas
 
-- Las dos herramientas guardan los datos en el navegador de cada persona (localStorage). No hay base de datos ni cuentas.
-- Las páginas `/emprendimiento/` y `/catalogo/` son públicas. Si son bonus solo para quienes compran, conviene alojarlas aparte o protegerlas desde el hosting.
-- `npm run build:artifact` genera una variante con rutas relativas (carpeta `artifact/`) para publicarla como artifact de Claude. No hace falta para un hosting normal.
+- Todas las herramientas guardan los datos en el navegador de cada persona (localStorage). No hay base de datos ni cuentas.
+  Cada una usa sus propias claves (`med_…`, `mcd_…`, `dulce_…`), así que no se pisan aunque compartan dominio.
+- Las páginas de bonos y apps son públicas. Si son solo para quienes compran, conviene protegerlas desde el hosting.
+- Los textos de ejemplo de la landing de alfajores (alumnos, testimonios, precios tachados) están marcados con comentarios.
