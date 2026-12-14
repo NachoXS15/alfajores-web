@@ -56,8 +56,8 @@ app/                         Rutas (cada carpeta es una dirección del sitio)
 productos/                   Código y textos de cada producto
 ├── alfajores/               componentes de la landing, landing-data.ts, links.ts
 └── magia-helados/
-    ├── datos.ts             link de pago, precio, WhatsApp y preguntas de la landing
-    ├── landing/             piezas de la landing
+    ├── datos.ts             link de pago y WhatsApp de la landing
+    ├── landing/             pagina.html (textos de la landing) e Interacciones.tsx (popups, video, acordeón)
     └── dulce-app/           código de la Dulce app (components, data, hooks, lib, estilos, tipografías)
 public/
 ├── alfajores/               media/ (imágenes) y apps/ (las dos herramientas estáticas)
@@ -74,9 +74,12 @@ Las carpetas entre paréntesis, como `(landing)`, no aparecen en la dirección: 
 
 - **Alfajores:** link de Hotmart y WhatsApp en `productos/alfajores/links.ts`; testimonios, módulos y bonus en
   `productos/alfajores/landing-data.ts`; estructura y estilos en `app/alfajores/(landing)/`.
-- **La magia de los helados:** link de pago, precio, WhatsApp y preguntas frecuentes en `productos/magia-helados/datos.ts`.
-  Mientras no haya link de pago, el botón de compra abre WhatsApp. Las recetas y capítulos que muestra la landing
-  salen de los mismos datos de la app (`productos/magia-helados/dulce-app/data/`).
+- **La magia de los helados:**
+  - Link de pago y WhatsApp: `productos/magia-helados/datos.ts`. Mientras no haya link de pago, los botones de compra abren WhatsApp.
+  - Textos, precios y preguntas: `productos/magia-helados/landing/pagina.html` (es el HTML de la página, con comentarios ✏️ de dónde cambiar cada cosa).
+  - Estilos y colores: `app/magia-helados/(landing)/landing.css`.
+  - Popups de venta, video y acordeón: `productos/magia-helados/landing/Interacciones.tsx`.
+  - Fotos y video: `public/magia-helados/media/` (reemplazalos conservando el nombre).
 - **Dulce app:** ver la sección "Cambios habituales" más abajo.
 - **Portada:** la lista de productos está en `lib/productos.ts`.
 

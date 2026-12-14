@@ -1,7 +1,6 @@
 import { PRODUCTOS } from '@/lib/productos';
 import { asset, pagina } from '@/lib/rutas';
 import { INSTAGRAM_URL, MARCA } from '@/lib/site';
-import Cono from '@/productos/magia-helados/landing/Cono';
 
 export default function Inicio() {
   return (
@@ -16,7 +15,7 @@ export default function Inicio() {
         {PRODUCTOS.map((p) => (
           <article key={p.ruta} className="producto" style={{ '--color': p.color } as React.CSSProperties}>
             <a className="producto-img" href={pagina(p.ruta)} tabIndex={-1} aria-hidden="true">
-              {p.imagen ? <img src={asset(p.imagen)} alt="" width={800} height={600} /> : <span className="producto-arte"><Cono /></span>}
+              <img src={asset(p.imagen)} alt="" width={800} height={600} />
             </a>
             <div className="producto-cuerpo">
               <p className="tipo">{p.tipo}</p>

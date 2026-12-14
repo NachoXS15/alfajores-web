@@ -9,8 +9,8 @@ export type Producto = {
   nombre: string;
   tipo: string;
   descripcion: string;
-  /** Imagen de /public (opcional) */
-  imagen?: string;
+  /** Imagen de /public */
+  imagen: string;
   color: string;
   bonos: { ruta: Ruta; nombre: string }[];
 };
@@ -31,8 +31,9 @@ export const PRODUCTOS: Producto[] = [
   {
     ruta: 'helados',
     nombre: 'La magia de los helados',
-    tipo: 'Ebook + app',
-    descripcion: '60 recetas de helados artesanales, con o sin máquina, y la Dulce app para calcular costos y precios.',
+    tipo: 'Ebook + bonos',
+    descripcion: '60 helados artesanales paso a paso, un bonus de 20 helados sin gluten y la Dulce app para calcular costos y precios.',
+    imagen: '/magia-helados/media/kit.jpg',
     color: '#8c2f47',
     bonos: [{ ruta: 'dulceApp', nombre: 'Dulce app' }],
   },

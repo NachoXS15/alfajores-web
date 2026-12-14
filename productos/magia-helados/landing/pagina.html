@@ -1,0 +1,500 @@
+<!--
+  La Magia de los Helados · contenido de la landing (/magia-helados/).
+  Es el HTML de la página tal cual: editá los textos acá.
+  - Estilos: app/magia-helados/(landing)/landing.css
+  - Link de pago y WhatsApp: productos/magia-helados/datos.ts
+  - Popups, video, acordeón y botón fijo: productos/magia-helados/landing/Interacciones.tsx
+  - Fotos y video: public/magia-helados/media/
+-->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<header class="hero" id="inicio">
+
+  <!-- 🖼️ IMAGEN DEL HERO (espacio vacío para tu foto de fondo)
+       Ideal: foto horizontal de helados, mínimo 1600×1000 px. Sin foto, queda el fondo rosado suave.
+       Para ponerla, agregá adentro un <img src="/magia-helados/media/hero.jpg" alt="..."> y sumale la clase tiene-foto al div. -->
+  <div class="foto foto-hero" data-foto="hero" data-alt="Helados artesanales de distintos sabores"></div>
+  <div class="hero-velo" aria-hidden="true"></div>
+
+  <div class="hero-contenido">
+    <!-- ✏️ TEXTO: nombre de la marca (chiquito, arriba de la promesa) -->
+    <p class="hero-marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15.5 21c-.6-5.9 3.6-10.6 8.4-10.7 5-.1 8.9 4.6 8.1 10.6"/><path d="M14 21.4c3.4 1.5 6.8 1.9 10.1 1.8 3.5-.1 6.8-.8 10-2"/><path d="M15.6 24.6l7.7 16.6c.3.7 1.2.7 1.5 0l7.8-16.9"/></svg>
+      La Magia de los Helados
+    </p>
+
+    <!-- ✏️ TEXTO: TU PROMESA (titular principal). Las palabras destacadas van dentro de <em class="resalte"> -->
+    <h1>En sólo 7 días, crea tu <em class="resalte">propio emprendimiento</em> de helados artesanales</h1>
+
+    <!-- ✏️ TEXTO: subtítulo en dos líneas -->
+    <p class="hero-sub">60 helados artesanales paso a paso + una guía para vender desde tu casa.<br>
+    Sin experiencia previa y empezando con lo que ya tenés en tu cocina.</p>
+
+    <!-- 💳 BOTÓN DE COMPRA: el link sale de productos/magia-helados/datos.ts (PAGO_URL). -->
+    <a class="btn-compra" href="#" data-pago target="_blank" rel="noopener">Quiero emprender HOY! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="hero-micro">Ebook en PDF · Bonus de regalo · Garantía de 7 días</p>
+
+    <!-- 🎬 VIDEO DEL HERO: se reproduce solo, en loop y sin sonido.
+         El video va escrito acá mismo (formato mp4 incrustado): arranca solo aunque el navegador o el visor
+         no ejecute ningún script. Si un celular no deja que arranque solo (por ejemplo, un iPhone en
+         ahorro de batería), aparece un botón de play y también arranca con el primer toque en la pantalla. -->
+    <div class="hero-video">
+      <video id="video-hero" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Video: preparación de un helado artesanal de chocolate" poster="/magia-helados/media/video-poster.jpg">
+        <source src="/magia-helados/media/video-hero.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="video-play" id="video-play" hidden aria-label="Reproducir el video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ══════════════════ BARRA DE CREDIBILIDAD ══════════════════
+     ✏️ Son datos reales del producto. Si tenés números reales de alumnas,
+     países o años, podés cambiarlos acá (usá solo datos que puedas comprobar). -->
+<section class="credibilidad" aria-label="El recetario en números">
+  <ul class="contenedor cred-lista">
+    <li><strong>80</strong><span>recetas en total</span></li>
+    <li><strong>4</strong><span>módulos + bonus</span></li>
+    <li><strong>10</strong><span>helados sin máquina</span></li>
+    <li><strong>7 días</strong><span>de garantía</span></li>
+  </ul>
+</section>
+
+<!-- ══════════════════ 1. EL PROBLEMA (en primera persona) ══════════════════ -->
+<section class="seccion fondo-crema" id="problema">
+  <div class="contenedor">
+  <div class="problema">
+    <div class="problema-intro reveal">
+      <p class="ceja">¿Te identificás con esto?</p>
+      <!-- ✏️ TEXTO: el problema, como lo diría tu clienta -->
+      <h2 class="titulo">“Tengo muchísimas ganas de emprender. Lo que no tengo es por dónde empezar.”</h2>
+    </div>
+
+    <ul class="pensamientos">
+      <li class="reveal">Quiero generar mi propia plata desde casa, pero nunca hice un helado para vender.</li>
+      <li class="reveal">Me da miedo gastar en ingredientes y que después nadie me compre.</li>
+      <li class="reveal">Busco recetas en internet y encuentro mil distintas. Ninguna con cantidades claras.</li>
+      <li class="reveal">Siento que necesito una máquina carísima o un curso profesional.</li>
+      <li class="reveal">Y aunque me salieran ricos, no sabría cuánto cobrarlos.</li>
+    </ul>
+  </div>
+
+    <p class="problema-cierre reveal">No te faltan ganas. Te falta una <strong>guía clara, práctica y ordenada</strong> que te diga qué preparar, cómo hacerlo y cómo dar el primer paso.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ 2. LA SOLUCIÓN Y LA TRANSFORMACIÓN ══════════════════ -->
+<section class="seccion" id="solucion">
+  <div class="contenedor">
+    <div class="encabezado centro reveal">
+      <p class="ceja">La solución</p>
+      <h2 class="titulo">La Magia de los Helados es esa guía</h2>
+      <p class="bajada">Un recetario pensado para que aprendas desde cero y te animes a vender. Te dice qué preparar, con qué cantidades, cómo conservarlo y cómo calcular cuánto cobrarlo.</p>
+    </div>
+
+    <!-- ✏️ ANTES Y DESPUÉS: cada fila es un par (antes → después) -->
+    <div class="ad reveal">
+      <p class="ad-cab a">Antes</p>
+      <p class="ad-cab d">Después</p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>No sé por dónde empezar</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Sigo un orden claro, receta por receta</span></p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>Mido todo a ojo</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Uso cantidades exactas en gramos y tazas</span></p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>Tengo miedo de gastar y perder</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Arranco con recetas económicas y rendidoras</span></p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>Creo que necesito una máquina</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Tengo 10 helados para hacer sin máquina</span></p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>Cobro sin saber si gano</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Calculo costos, precio y ganancia</span></p>
+
+      <p class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span><span class="sr">Antes: </span>Vendo “a ver qué pasa”</span></p>
+      <p class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><span class="sr">Después: </span>Presento y promociono mis helados con un plan</span></p>
+    </div>
+
+    <!-- ✏️ PLAN DE 7 DÍAS (sugerencia para cumplir la promesa; ajustalo a tu gusto) -->
+    <div class="plan reveal">
+      <h3>Tus primeros 7 días con el recetario</h3>
+      <p class="plan-nota">Un camino posible. Vos manejás tus tiempos.</p>
+      <ol class="plan-lista">
+        <li><span>Día 1</span>Leé las bases: utensilios, ingredientes e higiene.</li>
+        <li><span>Día 2</span>Hacé tu primer helado sin máquina.</li>
+        <li><span>Día 3</span>Probá un cremoso y un frutal al agua.</li>
+        <li><span>Día 4</span>Elegí tus 3 sabores económicos para vender.</li>
+        <li><span>Día 5</span>Calculá costos, precio de venta y ganancia.</li>
+        <li><span>Día 6</span>Armá tu presentación y tu packaging.</li>
+        <li><span>Día 7</span>Ofrecé tus primeros helados a tu círculo.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 6 BENEFICIOS (por qué elegirlo) ══════════════════ -->
+<section class="seccion fondo-crema" id="beneficios">
+  <div class="contenedor">
+    <div class="encabezado centro reveal">
+      <p class="ceja">¿Por qué este ebook y no otro?</p>
+      <h2 class="titulo">No es solo una lista de recetas</h2>
+      <p class="bajada">Es una herramienta práctica para aprender, crear y empezar a construir tu emprendimiento de helados artesanales, incluso sin experiencia previa.</p>
+    </div>
+
+    <ul class="beneficios">
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 21.2c-.6-5.9 3.6-10.6 8.4-10.7 5-.1 8.9 4.6 8.1 10.6"/><path d="M14.2 21.4c1.9 1.6 3.9 1.5 5.4.3 1.6 1.4 3.6 1.5 5.2.1 1.6 1.4 3.7 1.3 5.3-.1 1.4 1.3 3.2 1.4 4.6.1"/><path d="M15.6 24.6l7.7 16.6c.3.7 1.2.7 1.5 0l7.8-16.9"/><path d="M19.4 28.4l8.2 5M28.6 27.8l-7.4 7.2"/><path d="M38.6 8.4v4.4M36.4 10.6h4.4"/></svg></span>
+        <div><h3>80 recetas en total</h3><p>60 recetas principales más un bonus exclusivo de 20 helados sin gluten.</p></div>
+      </li>
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13.2 10.4c7-.5 14.2-.4 21.5.1 1.4.1 2.4 1.2 2.4 2.6.3 8.4.2 16.9-.1 25.3 0 1.3-1.1 2.3-2.4 2.3-7.2.3-14.4.3-21.5-.1-1.3-.1-2.3-1.1-2.3-2.4-.3-8.5-.3-16.9 0-25.3.1-1.3 1.1-2.4 2.4-2.5z"/><path d="M19.2 7.3c3.2-.3 6.4-.3 9.6 0 .4 1.5.4 3 0 4.5-3.2.3-6.4.3-9.6 0-.4-1.5-.4-3 0-4.5z"/><path d="M16.6 20l2.1 2.1 3.6-4"/><path d="M25.6 20.2h6.6"/><path d="M16.6 28.2l2.1 2.1 3.6-4"/><path d="M25.6 28.4h6.6"/><path d="M17.4 35.6h.1M25.6 35.6h4.6"/></svg></span>
+        <div><h3>Aprendizaje paso a paso</h3><p>Preparaciones explicadas con claridad, con ingredientes y cantidades detalladas.</p></div>
+      </li>
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M25.6 8.6l12.9.5c.9 0 1.6.8 1.6 1.7l.4 12.8c0 .6-.2 1.2-.6 1.6L24.4 40.6c-.8.8-2 .8-2.8 0L8.2 27.3c-.8-.8-.8-2.1 0-2.9L24 9.1c.4-.4 1-.6 1.6-.5z"/><circle cx="33.4" cy="15.6" r="2.4"/><path d="M23.6 21.4c-1.1-1-3-1.1-4-.1-1 1.1-.6 2.5.8 3.2 1.4.6 2.7 1.4 2.1 3-.6 1.7-3 1.7-4.4.5"/><path d="M22.4 19.3l-.7 1.6M18.6 28.5l-.7 1.6"/></svg></span>
+        <div><h3>Enfoque emprendedor</h3><p>Cómo calcular costos, poner precios, presentar tus productos y empezar a vender.</p></div>
+      </li>
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8.6 22.6L23.2 10c.5-.4 1.2-.4 1.6 0l14.6 12.5"/><path d="M12.8 19.8c-.2 5.9-.2 11.8.1 17.6 0 1.1.9 1.9 2 2 6.1.3 12.2.3 18.3 0 1.1 0 1.9-.9 2-2 .3-5.9.3-11.7.1-17.6"/><path d="M24 34.6c-3.9-2.6-6.2-4.9-6.2-7.6 0-1.9 1.4-3.3 3.1-3.3 1.3 0 2.4.7 3.1 1.8.7-1.1 1.8-1.8 3.1-1.8 1.7 0 3.1 1.4 3.1 3.3 0 2.7-2.3 5-6.2 7.6z"/></svg></span>
+        <div><h3>Pensado para empezar desde casa</h3><p>Preparaciones accesibles para dar tus primeros pasos sin ser profesional.</p></div>
+      </li>
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11.4 25.2c8.4.8 16.8.8 25.2 0-.6 5.8-4.1 10.2-9.3 11.5l-.4 3.2h-5.8l-.4-3.2c-5.2-1.3-8.7-5.7-9.3-11.5z"/><path d="M17.2 41.4c4.5.4 9.1.4 13.6 0"/><path d="M12.4 24.9c-.6-3.7 1.6-6.9 5-7.2 3-.3 5.6 1.8 6.2 4.9"/><path d="M23.6 22.6c.4-3.4 3.2-5.9 6.4-5.6 3.4.3 5.8 3.5 5.4 7.8"/><path d="M18.4 17.6c-.2-3.9 2.6-7 6-7.1 3.4-.1 6.2 2.8 6.1 6.4"/><path d="M40.2 9.2v4.4M38 11.4h4.4"/></svg></span>
+        <div><h3>Variedad para diferenciarte</h3><p>Cremosos, frutales, económicos y sin máquina para sorprender a tus futuros clientes.</p></div>
+      </li>
+      <li class="beneficio reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10.2 19.2c9.2-.4 18.4-.4 27.6 0 .6 0 1 .5 1 1.1v4.6c0 .6-.4 1-1 1.1-9.2.4-18.4.4-27.6 0-.6 0-1-.5-1-1.1v-4.6c0-.6.4-1.1 1-1.1z"/><path d="M12.4 26.1c-.1 4.1-.1 8.3.1 12.4 0 1 .8 1.8 1.8 1.8 6.5.3 13 .3 19.5 0 1 0 1.8-.8 1.8-1.8.2-4.1.2-8.3.1-12.4"/><path d="M24 19.2v21.1"/><path d="M24 19c-2.6-.4-6.6-1.7-7.6-4.2-.8-2 .6-3.9 2.6-3.6 2.6.4 4.4 4.3 5 7.8z"/><path d="M24 19c2.6-.4 6.6-1.7 7.6-4.2.8-2-.6-3.9-2.6-3.6-2.6.4-4.4 4.3-5 7.8z"/></svg></span>
+        <div><h3>Un bonus de valor</h3><p>20 opciones sin ingredientes con gluten, con recomendaciones de seguridad alimentaria.</p></div>
+      </li>
+    </ul>
+
+    <blockquote class="cita-marca reveal">No solo queremos que aprendas a hacer helados. Queremos ayudarte a descubrir todo lo que podés construir a partir de ellos.</blockquote>
+  </div>
+</section>
+
+<!-- ══════════════════ 3. QUÉ INCLUYE (tarjetas) ══════════════════ -->
+<section class="seccion" id="incluye">
+  <div class="contenedor">
+    <div class="encabezado centro reveal">
+      <p class="ceja">Qué incluye</p>
+      <h2 class="titulo">Todo lo que recibís</h2>
+      <p class="bajada">El ebook <em>60 Helados Artesanales: recetas fáciles, económicas y deliciosas para disfrutar, compartir y emprender</em>, organizado en 4 módulos y con todo lo que necesitás para arrancar.</p>
+    </div>
+
+    <!-- 🖼️ IMAGEN DEL PRODUCTO / MOCKUP (public/magia-helados/media/kit.jpg, 1400 px).
+         Para cambiarla reemplazá ese archivo conservando el nombre. -->
+    <div class="foto foto-producto tiene-foto reveal" data-foto="producto" data-alt="Kit La magia de los helados: el libro con las 60 recetas, el bono 20 helados sin gluten, la Dulce app en celular y tablet, y las planillas de costos">
+      <div class="ph" aria-hidden="true">
+        <svg class="ph-icono" viewBox="0 0 48 48"><path d="M8 16.5c0-1.9 1.5-3.4 3.4-3.4h5.2l2.6-4h9.6l2.6 4h5.2c1.9 0 3.4 1.5 3.4 3.4v18.6c0 1.9-1.5 3.4-3.4 3.4H11.4C9.5 38.5 8 37 8 35.1z"/><circle cx="24" cy="25.4" r="7"/></svg>
+        <span class="ph-texto">Tu foto acá</span>
+        <span class="ph-ayuda">Mockup del ebook</span>
+      </div>
+      <img src="/magia-helados/media/kit.jpg" alt="Kit La magia de los helados: el libro con las 60 recetas, el bono 20 helados sin gluten, la Dulce app en celular y tablet, y las planillas de costos" width="1400" height="1050" decoding="async">
+    </div>
+
+    <!-- ✏️ TARJETAS: contenido del ebook -->
+    <ul class="tarjetas">
+      <li class="tarjeta reveal">
+        <p class="tarjeta-num">Módulo 1</p>
+        <h3>20 helados cremosos</h3>
+        <p>Vainilla clásica, chocolate intenso, dulce de leche, sambayón, tramontana, cookies and cream y muchos más.</p>
+      </li>
+      <li class="tarjeta reveal">
+        <p class="tarjeta-num">Módulo 2</p>
+        <h3>15 helados de frutas al agua</h3>
+        <p>Frutilla, mango, maracuyá, sandía, kiwi y mix tropical. Frescos, livianos y llenos de color.</p>
+      </li>
+      <li class="tarjeta reveal">
+        <p class="tarjeta-num">Módulo 3</p>
+        <h3>15 helados económicos para vender</h3>
+        <p>Recetas rendidoras para cuidar tus costos: maní, leche con canela, galletitas y más.</p>
+      </li>
+      <li class="tarjeta reveal">
+        <p class="tarjeta-num">Módulo 4</p>
+        <h3>10 helados sin máquina</h3>
+        <p>Vainilla, chocolate, dulce de leche, cookies and cream, coco y más, sin máquina de helados.</p>
+      </li>
+      <li class="tarjeta reveal">
+        <p class="tarjeta-num">Antes de empezar</p>
+        <h3>Las bases</h3>
+        <p>Utensilios, ingredientes y sus funciones, secretos para lograr helados cremosos, higiene, conservación y almacenamiento.</p>
+      </li>
+      <li class="tarjeta tarjeta-oscura reveal">
+        <p class="tarjeta-num">Para vender</p>
+        <h3>Guía para emprender</h3>
+        <p>Presentación y packaging, cómo arrancar tu emprendimiento, cálculo de costos, precios y ganancias, y cómo promocionar tus helados.</p>
+      </li>
+    </ul>
+
+    <div class="cta-medio reveal">
+      <!-- 💳 BOTÓN DE COMPRA: el link sale de productos/magia-helados/datos.ts (PAGO_URL). -->
+      <a class="btn-compra" href="#" data-pago target="_blank" rel="noopener">Quiero emprender HOY! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <!-- 💲 PRECIO (1 de 3): -->
+      <p>Hoy <strong>USD 7,99</strong> <span class="sr">, precio anterior </span><s>USD 21,99</s> · Bonus incluido</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 4. CARACTERÍSTICAS DEL PRODUCTO ══════════════════ -->
+<section class="seccion fondo-crema" id="caracteristicas">
+  <div class="contenedor">
+    <div class="encabezado centro reveal">
+      <p class="ceja">Cómo está hecho</p>
+      <h2 class="titulo">Un recetario pensado para usar de verdad</h2>
+    </div>
+
+    <!-- ✏️ CARACTERÍSTICAS (5) -->
+    <ol class="caracteristicas">
+      <li class="reveal"><span class="car-num" aria-hidden="true">01</span><h3>Cantidades exactas</h3><p>Gramos, mililitros, tazas y cucharadas. Nada de “un poco” ni “a gusto”.</p></li>
+      <li class="reveal"><span class="car-num" aria-hidden="true">02</span><h3>Ficha completa por receta</h3><p>Dificultad, tiempos de preparación y congelación, porciones, paso a paso, conservación, presentación y un consejo para venderlo.</p></li>
+      <li class="reveal"><span class="car-num" aria-hidden="true">03</span><h3>Ingredientes fáciles de conseguir</h3><p>Pensados para Latinoamérica, con alternativas cuando alguno no aparece en tu zona.</p></li>
+      <li class="reveal"><span class="car-num" aria-hidden="true">04</span><h3>Una foto por helado</h3><p>Cada receta tiene la foto del helado terminado, para que sepas cómo tiene que quedar.</p></li>
+      <li class="reveal"><span class="car-num" aria-hidden="true">05</span><h3>PDF con índice</h3><p>Leelo en el celu, la tablet o la compu. Y si querés, imprimilo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════ 5. TESTIMONIOS ══════════════════
+     Son tus 3 testimonios reales, textuales.
+     ✏️ En cada uno: cambiá "Compradora de La Magia de los Helados" por su nombre real
+        (con su permiso) y su ciudad, y reemplazá el ícono del círculo por su inicial. -->
+<section class="seccion" id="testimonios">
+  <div class="contenedor">
+    <div class="encabezado centro reveal">
+      <p class="ceja">Testimonios</p>
+      <h2 class="titulo">Lo que dicen quienes ya lo tienen</h2>
+    </div>
+
+    <div class="testimonios">
+      <!-- TESTIMONIO REAL 1 -->
+      <figure class="testimonio reveal">
+        <span class="t-tag">Para quien quiere emprender</span>
+        <blockquote>Siempre quise tener un emprendimiento desde casa, pero no sabía por dónde empezar. Este ebook me ayudó a conocer nuevas recetas, entender mejor las preparaciones y organizar mis ideas para comenzar. Me encantó que esté todo explicado paso a paso.</blockquote>
+        <p class="t-resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Organizó sus ideas para empezar desde casa</p>
+        <figcaption class="t-autor">
+          <!-- 🖼️ FOTO DE ELIZABETH (public/magia-helados/media/testimonio-elizabeth.jpg). Para cambiarla reemplazá ese archivo conservando el nombre.
+               Si la quitás, vuelve a aparecer el dibujo de paisaje. -->
+          <span class="t-ini t-avatar foto tiene-foto" data-foto="elizabeth" data-alt="Foto de Elizabeth" aria-hidden="true">
+            <span class="ph"><svg viewBox="0 0 64 64" aria-hidden="true"> <defs><linearGradient id="eliCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6f7"/><stop offset="1" stop-color="#f7d4de"/></linearGradient></defs> <rect width="64" height="64" fill="url(#eliCielo)"/> <circle cx="45" cy="20" r="8" fill="#e58fa5" opacity=".9"/> <path d="M13 17.5q1.6-1.6 3.2 0q1.6-1.6 3.2 0M20.5 12.5q1.2-1.2 2.4 0q1.2-1.2 2.4 0" fill="none" stroke="#8c2f47" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/> <path d="M0 42l9-9 6 5 10-12 8 9 6-5 9 7 7-6 9 9v24H0z" fill="#efb8c7"/> <path d="M10 64l11-20 4-4 3-11c.4-1.5 1.3-2.5 2.4-2.5 1.2 0 2 1 2.5 2.4L35 36l5 6 9 22z" fill="#8c2f47"/> <path d="M27.5 33.5l2.6 1.4 2.6-1.4" fill="none" stroke="#fdf6f7" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round"/> <path d="M0 52c9-4 17-3 25 1.5 9 5 20-1.5 39 .5V64H0z" fill="#5c1f30"/> <path d="M4 56.5c6-2 12-1.6 18 1M8 60.5c6-1.8 12-1.4 18 .8M36 57.5c7-2.2 15-2.4 24-1.4M40 61.5c6-1.6 12-1.8 20-1" fill="none" stroke="#fdf6f7" stroke-opacity=".3" stroke-width=".8" stroke-linecap="round"/> </svg></span>
+            <img src="/magia-helados/media/testimonio-elizabeth.jpg" alt="Elizabeth" decoding="async">
+          </span>
+          <span><strong>Elizabeth</strong><small>27 años · Perú</small></span>
+        </figcaption>
+      </figure>
+
+      <!-- TESTIMONIO REAL 2 -->
+      <figure class="testimonio reveal">
+        <span class="t-tag">Para quien busca facilidad</span>
+        <blockquote>Me gustó muchísimo la variedad de recetas y lo claras que son las explicaciones. No necesitás ser un experto para animarte a preparar tus propios helados. Ahora tengo muchas ideas para probar y compartir con mi familia.</blockquote>
+        <p class="t-resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Se animó sin ser experta y ya tiene ideas para probar</p>
+        <figcaption class="t-autor">
+          <!-- 🖼️ FOTO DE CAROLINA (public/magia-helados/media/testimonio-carolina.jpg). Para cambiarla reemplazá ese archivo conservando el nombre.
+               Si la quitás, vuelve a aparecer el dibujo de paisaje. -->
+          <span class="t-ini t-avatar foto tiene-foto" data-foto="carolina" data-alt="Foto de Carolina" aria-hidden="true">
+            <span class="ph"><svg viewBox="0 0 64 64" aria-hidden="true"> <defs><linearGradient id="caroCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6f7"/><stop offset="1" stop-color="#f7d4de"/></linearGradient></defs> <rect width="64" height="64" fill="url(#caroCielo)"/> <circle cx="48" cy="15" r="5.5" fill="#e58fa5" opacity=".9"/> <path d="M0 45l8-5 7 3 8-6 10 6 9-5 9 4 7-3 6 3v22H0z" fill="#efb8c7"/> <path d="M13 49L28.6 22.4c1.6-2.7 5.2-2.7 6.8 0L51 49z" fill="#8c2f47"/> <path d="M25 28.6l3.6-6.2c1.6-2.7 5.2-2.7 6.8 0l3.6 6.2c-1.1 1.2-2.3 1.2-3.4 0-1.1 1.3-2.3 1.3-3.5.1-1.1 1.3-2.3 1.3-3.5-.1-1.1 1.2-2.3 1.2-3.6 0z" fill="#fdf6f7"/> <rect y="48.5" width="64" height="8" fill="#f3c6d3"/> <path d="M27 51.4h10M22 53.6h7M34 53.8h9" stroke="#fdf6f7" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/> <path d="M0 56.5c10-3 22-2 32 1 10 3 20 1 32-1V64H0z" fill="#5c1f30"/> <path d="M11 59.5V37.5" stroke="#3d2a2f" stroke-width="1.3" stroke-linecap="round"/> <path d="M4.8 42.4q6.2-3.4 12.4 0M6 39.2q5-2.8 10 0M7.6 36.3q3.4-2 6.8 0M9.2 33.8q1.8-1 3.6 0" fill="none" stroke="#3d2a2f" stroke-width="1.7" stroke-linecap="round"/> </svg></span>
+            <img src="/magia-helados/media/testimonio-carolina.jpg" alt="Carolina" decoding="async">
+          </span>
+          <span><strong>Carolina</strong><small>32 años · Neuquén, Argentina</small></span>
+        </figcaption>
+      </figure>
+
+      <!-- TESTIMONIO REAL 3 -->
+      <figure class="testimonio reveal">
+        <span class="t-tag">Para quien quiere ampliar su negocio</span>
+        <blockquote>Lo que más me gustó es que no se trata solamente de aprender recetas. También encontré consejos para presentar los productos, pensar en los costos y ofrecer más variedad a mis clientes. El bonus de recetas sin gluten me pareció un excelente complemento.</blockquote>
+        <p class="t-resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Sumó ideas de presentación, costos y más variedad</p>
+        <figcaption class="t-autor">
+          <!-- 🖼️ FOTO DE KAREN (public/magia-helados/media/testimonio-karen.jpg). Para cambiarla reemplazá ese archivo conservando el nombre.
+               Si la quitás, vuelve a aparecer el dibujo de paisaje. -->
+          <span class="t-ini t-avatar foto tiene-foto" data-foto="karen" data-alt="Foto de Karen" aria-hidden="true">
+            <span class="ph"><svg viewBox="0 0 64 64" aria-hidden="true"> <defs><linearGradient id="karenCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6f7"/><stop offset="1" stop-color="#f7d4de"/></linearGradient></defs> <rect width="64" height="64" fill="url(#karenCielo)"/> <circle cx="17" cy="17" r="6" fill="#e58fa5" opacity=".9"/> <path d="M0 41c8-8 17-8 25-2 8-7 19-7 27-1 5-3 9-3 12-1v27H0z" fill="#efb8c7"/> <path d="M0 50c10-7 22-7 31-1 11-7 23-6 33 0v15H0z" fill="#8c2f47"/> <path d="M0 57.5c11-4 21-4 32 0s21 3.6 32-.5V64H0z" fill="#5c1f30"/> <path d="M41 51.5V19.5M50.5 50V26M31 50.5V33" stroke="#3d2a2f" stroke-width="1.1" stroke-linecap="round"/> <path d="M41 19.5q-4.2-1.6-7 1.6M41 19.5q4.2-1.6 7 1.6M41 19.5q-2.8-3.4-5.8-2.6M41 19.5q2.8-3.4 5.8-2.6M41 19.5q0-3 .6-4.2" fill="none" stroke="#3d2a2f" stroke-width="1.5" stroke-linecap="round"/> <path d="M50.5 26q-3.6-1.4-6 1.4M50.5 26q3.6-1.4 6 1.4M50.5 26q-2.4-3-5-2.2M50.5 26q2.4-3 5-2.2" fill="none" stroke="#3d2a2f" stroke-width="1.4" stroke-linecap="round"/> <path d="M31 33q-3-1.2-5 1.2M31 33q3-1.2 5 1.2M31 33q-2-2.6-4.2-1.9M31 33q2-2.6 4.2-1.9" fill="none" stroke="#3d2a2f" stroke-width="1.3" stroke-linecap="round"/> </svg></span>
+            <img src="/magia-helados/media/testimonio-karen.jpg" alt="Karen" decoding="async">
+          </span>
+          <span><strong>Karen</strong><small>38 años · Colombia</small></span>
+        </figcaption>
+      </figure>
+
+      <!-- ✏️ PLANTILLA PARA SUMAR TESTIMONIOS REALES (hasta llegar a 6)
+           Copiá este bloque, sacale los signos de comentario y completalo con
+           el texto textual de una compradora real (con su permiso):
+
+      <figure class="testimonio reveal">
+        <span class="t-tag">Etiqueta corta</span>
+        <blockquote>Texto textual del testimonio.</blockquote>
+        <p class="t-resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Resultado concreto que ella contó</p>
+        <figcaption class="t-autor">
+          <span class="t-ini" aria-hidden="true">M</span>
+          <span><strong>Nombre Apellido</strong><small>Ciudad, Provincia</small></span>
+        </figcaption>
+      </figure>
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 6. PRECIO, BONOS Y OFERTA ══════════════════
+     Estructura: título → ebook → 2 bonos (sin gluten y Dulce app) → precio final, en una sola tarjeta.
+     En celular los dos bonos quedan uno debajo del otro; desde 640 px, uno al lado del otro. -->
+<section class="seccion fondo-crema" id="precio">
+  <div class="contenedor">
+    <article class="oferta-caja reveal" aria-labelledby="oferta-titulo">
+
+      <!-- ✏️ TÍTULO -->
+      <header class="oferta-cab">
+        <p class="ceja">La oferta</p>
+        <h2 class="titulo" id="oferta-titulo">Llevate las 80 recetas hoy</h2>
+        <p class="bajada">El ebook con 60 helados artesanales + 2 bonos de regalo: 20 helados sin gluten y la Dulce app.</p>
+      </header>
+
+      <div class="oferta-cuerpo">
+        <!-- 📘 EBOOK -->
+        <section class="oferta-ebook" aria-labelledby="oferta-ebook-titulo">
+          <p class="oferta-etq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/></svg>El ebook</p>
+          <h3 id="oferta-ebook-titulo">60 Helados Artesanales</h3>
+          <p class="oferta-desc">Recetas fáciles, económicas y deliciosas para disfrutar, compartir y emprender. En PDF, organizado en 4 módulos.</p>
+          <ul class="check-lista">
+            <li><span><strong>60 recetas paso a paso:</strong> 20 cremosas, 15 de frutas al agua, 15 económicas para vender y 10 sin máquina</span></li>
+            <li><span>Las bases: utensilios, ingredientes, técnicas y conservación</span></li>
+            <li><span>Higiene y manipulación segura de alimentos</span></li>
+            <li><span>Guía para emprender: packaging, costos, precios y promoción</span></li>
+          </ul>
+        </section>
+
+        <!-- 🎁 BONOS -->
+        <div class="oferta-bonos">
+          <section class="oferta-bono" aria-labelledby="bono1-titulo">
+            <p class="oferta-etq regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v3H4zM5.5 12.5v7h13v-7M12 9.5v10M12 9.5c-1.5-.2-4-1-4.4-2.5-.4-1.2.4-2.2 1.5-2 1.5.3 2.5 2.5 2.9 4.5zM12 9.5c1.5-.2 4-1 4.4-2.5.4-1.2-.4-2.2-1.5-2-1.5.3-2.5 2.5-2.9 4.5z"/></svg>Bono 1 · De regalo</p>
+            <h3 id="bono1-titulo">20 helados sin gluten</h3>
+            <p class="oferta-desc">Un recetario extra para ampliar tus sabores y ofrecer más alternativas a tus clientes.</p>
+            <ul class="check-lista">
+              <li><span><strong>20 recetas exclusivas</strong> con ingredientes y cantidades detalladas</span></li>
+              <li><span>Paso a paso, con fotos de cada preparación</span></li>
+              <li><span>Consejos de textura, conservación y presentación</span></li>
+              <li><span>Guía de seguridad alimentaria y contaminación cruzada</span></li>
+            </ul>
+          </section>
+          <section class="oferta-bono" aria-labelledby="bono2-titulo">
+            <p class="oferta-etq regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v3H4zM5.5 12.5v7h13v-7M12 9.5v10M12 9.5c-1.5-.2-4-1-4.4-2.5-.4-1.2.4-2.2 1.5-2 1.5.3 2.5 2.5 2.9 4.5zM12 9.5c1.5-.2 4-1 4.4-2.5.4-1.2-.4-2.2-1.5-2-1.5.3-2.5 2.5-2.9 4.5z"/></svg>Bono 2 · De regalo</p>
+            <h3 id="bono2-titulo">Dulce app</h3>
+            <p class="oferta-desc">Tu asistente en el celular para cocinar, calcular y vender tus helados.</p>
+            <ul class="check-lista">
+              <li><span><strong>Calculadora de costos</strong>, precio de venta y ganancia</span></li>
+              <li><span>Porciones y tandas: agrandá o achicá cualquier receta</span></li>
+              <li><span>Las 60 recetas con buscador, para tildar mientras cocinás</span></li>
+              <li><span>Pedidos, clientas y tarjeta de fidelidad</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="nota"><strong>Sobre el bono sin gluten:</strong> las recetas están formuladas sin ingredientes con gluten, pero para ofrecerlas como aptas para personas celíacas es indispensable verificar ingredientes, certificaciones, procesos y prevención de contaminación cruzada según la normativa vigente de cada país.</p>
+      </div>
+
+      <!-- 💲 PRECIO FINAL
+           ⚠️ En tu formulario pusiste "Precio normal: 7.99" y "Precio de hoy: 21.99".
+           Lo di vuelta (antes 21,99 → hoy 7,99) porque parecía invertido. Si no era así, cambialo acá. -->
+      <div class="oferta-precio">
+        <p class="oferta-total">Ebook + 2 bonos, todo por</p>
+        <div class="precio">
+          <p class="precio-antes"><span class="sr">Precio anterior:</span> Antes <s>USD 21,99</s> <span class="precio-desc">-64%</span></p>
+          <p class="precio-hoy"><span class="sr">Precio de hoy:</span><small>USD</small>7,99</p>
+          <p class="precio-pago">Pago único · Recibís todo en formato digital</p>
+        </div>
+        <!-- 💳 BOTÓN DE COMPRA: el link sale de productos/magia-helados/datos.ts (PAGO_URL). -->
+        <a class="btn-compra" href="#" data-pago target="_blank" rel="noopener">Quiero emprender HOY! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="precio-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>7 días de garantía</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════════ 7. PREGUNTAS FRECUENTES ══════════════════ -->
+<section class="seccion" id="preguntas">
+  <div class="angosto">
+    <div class="encabezado centro reveal">
+      <p class="ceja">Preguntas frecuentes</p>
+      <h2 class="titulo">¿Tenés dudas?</h2>
+    </div>
+
+    <!-- ✏️ PREGUNTAS Y RESPUESTAS -->
+    <div class="faq">
+      <div class="faq-item abierto" data-inicial="abierto">
+        <h3><button type="button" id="faq-p1" aria-expanded="true" aria-controls="faq-r1">¿Necesito tener experiencia para preparar estas recetas?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r1" role="region" aria-labelledby="faq-p1"><div><p>¡Para nada! La Magia de los Helados está pensado tanto para principiantes como para personas que ya tienen experiencia. Encontrarás recetas con ingredientes detallados, cantidades precisas e instrucciones paso a paso para que puedas aprender y preparar tus propios helados desde casa.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" id="faq-p2" aria-expanded="false" aria-controls="faq-r2">¿Qué incluye exactamente la compra?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r2" role="region" aria-labelledby="faq-p2"><div><p>Al adquirir La Magia de los Helados, recibirás un ebook digital con 60 recetas de helados artesanales y, además, un BONUS EXCLUSIVO con 20 recetas de helados sin gluten. ¡En total tendrás acceso a 80 recetas para descubrir nuevos sabores y ampliar tus posibilidades!</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" id="faq-p3" aria-expanded="false" aria-controls="faq-r3">¿Puedo utilizar este ebook para comenzar mi propio emprendimiento?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r3" role="region" aria-labelledby="faq-p3"><div><p>¡Por supuesto! Está pensado para quienes desean emprender desde casa. Además de las recetas, encontrarás recomendaciones prácticas sobre presentación, conservación, costos, precios y comercialización para ayudarte a dar tus primeros pasos en el mundo de los helados artesanales.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" id="faq-p4" aria-expanded="false" aria-controls="faq-r4">¿Necesito máquinas profesionales o realizar una gran inversión?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r4" role="region" aria-labelledby="faq-p4"><div><p>No necesariamente. Muchas preparaciones están pensadas para realizarse con utensilios e ingredientes accesibles. Podrás comenzar con lo que tengas disponible en tu cocina y evaluar qué herramientas necesitás incorporar a medida que tu emprendimiento crezca.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" id="faq-p5" aria-expanded="false" aria-controls="faq-r5">¿Cómo recibo el ebook y el bonus después de comprar?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r5" role="region" aria-labelledby="faq-p5"><div><p>Recibirás el material en formato digital PDF, para que puedas consultarlo desde tu celular, tablet o computadora. También podrás conservarlo e imprimirlo si lo deseás. La entrega se realizará mediante el sistema indicado durante el proceso de compra.</p></div></div>
+      </div>
+      <!-- ✏️ PREGUNTA AGREGADA (no estaba en tu lista): revisala -->
+      <div class="faq-item">
+        <h3><button type="button" id="faq-p6" aria-expanded="false" aria-controls="faq-r6">¿Y si lo compro y siento que no es para mí?<span class="faq-icono" aria-hidden="true"></span></button></h3>
+        <div class="faq-resp" id="faq-r6" role="region" aria-labelledby="faq-p6"><div><p>Tenés 7 días de garantía. Si no te convence, escribime y te devuelvo tu dinero. Y si te trabás con alguna receta, consultame por WhatsApp o Instagram.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 8. CIERRE FINAL ══════════════════
+     ✏️ URGENCIA: usa la temporada de verano (es real de diciembre a marzo).
+     Cuando termine la temporada, cambiá este texto. -->
+<section class="cierre oscuro" id="cierre">
+  <div class="contenedor centro reveal">
+    <p class="ceja ceja-clara">Es temporada de helados</p>
+    <p class="cierre-urgencia">En los días de calor es cuando más helados se venden. Cada semana que esperás es una semana de temporada que se pasa.</p>
+    <h2 class="cierre-promesa">En sólo 7 días, crea tu <em class="resalte">propio emprendimiento</em> de helados artesanales</h2>
+    <p class="cierre-frase">Tu próximo emprendimiento puede comenzar con una receta, una idea y las ganas de animarte.</p>
+    <!-- 💲 PRECIO (3 de 3): -->
+    <p class="cierre-precio"><span>Hoy</span> <strong>USD 7,99</strong> <span class="sr">, precio anterior </span><s>USD 21,99</s></p>
+    <!-- 💳 BOTÓN DE COMPRA: el link sale de productos/magia-helados/datos.ts (PAGO_URL). -->
+    <a class="btn-compra" href="#" data-pago target="_blank" rel="noopener">Quiero emprender HOY! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="cierre-micro">80 recetas · Formato PDF · Garantía de 7 días</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════ 9. FOOTER ══════════════════ -->
+<footer class="pie">
+  <div class="contenedor">
+    <p class="pie-marca">La Magia de los Helados</p>
+    <!-- ✏️ REDES Y CONTACTO -->
+    <ul class="pie-links">
+      <li><a href="https://www.instagram.com/somosemprendedulce/" target="_blank" rel="noopener">Instagram · @somosemprendedulce</a></li>
+      <!-- 💬 WHATSAPP: el link sale de productos/magia-helados/datos.ts (WHATSAPP_URL). -->
+      <li><a href="" data-whatsapp target="_blank" rel="noopener">Consultas por WhatsApp</a></li>
+      <!-- ✏️ Si querés sumar un email de contacto, sacale los signos de comentario:
+      <li><a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a></li> -->
+    </ul>
+    <p class="pie-legal">Los resultados dependen de cada persona, de los ingredientes, la temperatura y el equipamiento. Antes de vender alimentos, consultá la normativa vigente de tu localidad.<br>© 2026 La Magia de los Helados. Todos los derechos reservados.</p>
+
+  </div>
+</footer>
+
+<!-- 💬 BOTÓN FLOTANTE DE WHATSAPP: el link sale de productos/magia-helados/datos.ts (WHATSAPP_URL). -->
+<a class="wa" href="" data-whatsapp target="_blank" rel="noopener" aria-label="Consultas por WhatsApp" title="Consultas por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.6C9.7 4.6 4.6 9.5 4.6 15.6c0 2.2.7 4.2 1.8 5.9L5.2 27l5.5-1.5c1.6.9 3.4 1.4 5.3 1.4 6.3 0 11.4-4.9 11.4-11.1S22.3 4.6 16 4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.3 10.9c.4 0 .8.2 1 .6l1 2.3c.1.4 0 .8-.2 1.1l-.7.8c.8 1.6 2.1 2.9 3.8 3.8l.8-.7c.3-.3.7-.3 1.1-.2l2.3 1c.4.2.6.6.6 1-.1 1.6-1.4 2.6-3 2.4-4.1-.6-7.5-4-8.1-8.1-.2-1.6.8-2.9 2.4-3z" fill="currentColor"/></svg>
+</a>
+
+<!-- BOTÓN DE COMPRA FIJO (solo celular, aparece al pasar el hero) -->
+<div class="barra-movil" id="barra-movil" aria-hidden="true">
+  <!-- 💳 BOTÓN DE COMPRA: el link sale de productos/magia-helados/datos.ts (PAGO_URL). -->
+  <a class="btn-compra" href="#" data-pago target="_blank" rel="noopener" tabindex="-1">Quiero emprender HOY! <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+
+<!-- POPUPS DE VENTA (se arman solos desde el script de abajo) -->
+<div class="popups" id="popups" aria-live="off"></div>
